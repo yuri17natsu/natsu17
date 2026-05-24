@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>复古信件</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        height:100vh;
+        overflow:hidden;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:
+            radial-gradient(circle at top, #f4e7cf, #d8c3a5 70%);
+        font-family: "KaiTi", "STKaiti", serif;
+        color:#4a3426;
+    }
+
+    .container{
+        position:relative;
+        width:100%;
+        height:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+    }
+
+    .title{
+        position:absolute;
+        top:60px;
+        font-size:34px;
+        letter-spacing:4px;
+        color:#5c4033;
+        opacity:0;
+        animation:fadeIn 2s forwards;
+        text-shadow:2px 2px 4px rgba(0,0,0,0.15);
+    }
+
+    /* 信封区域 */
+    .envelope-wrapper{
+        position:relative;
+        width:340px;
+        height:220px;
+        cursor:pointer;
+        transition:all 1.2s ease;
+    }
+
+    .envelope{
+        position:absolute;
+        width:100%;
+        height:100%;
+        background:#c89f72;
+        border-radius:6px;
+        box-shadow:
+            0 10px 25px rgba(0,0,0,0.25);
+        overflow:hidden;
+    }
+
+    /* 信封盖 */
+    .flap{
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:#b8875b;
+        clip-path:polygon(0 0, 100% 0, 50% 55%);
+        transform-origin:top;
+        transition:transform 1s ease;
+        z-index:3;
+    }
+
+    /* 信封纹理 */
+    .envelope::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:
+            linear-gradient(135deg,
+            transparent 49%,
+            rgba(255,255,255,0.12) 50%,
+            transparent 51%);
+        opacity:0.6;
+    }
+
+    /* 信纸 */
+    .letter{
+        position:absolute;
+        left:50%;
+        top:40px;
+        transform:translateX(-50%) translateY(120px);
+        width:280px;
+        height:180px;
+        background:#f6eddc;
+        border-radius:4px;
+        padding:28px;
+        overflow:hidden;
+        box-shadow:
+            0 8px 20px rgba(0,0,0,0.18);
+        transition:
+            transform 1.4s cubic-bezier(.25,.8,.25,1),
+            height 1s ease,
+            width 1s ease;
+        z-index:2;
+        cursor:pointer;
+    }
+
+    /* 纸张纹理 */
+    .letter::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:
+            repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 27px,
+                rgba(120,90,60,0.08) 28px
+            );
+        pointer-events:none;
+    }
+
+    .content{
+        position:relative;
+        z-index:2;
+        line-height:2;
+        font-size:16px;
+        color:#5a4332;
+    }
+
+    /* 打开信封 */
+    .open .flap{
+        transform:rotateX(180deg);
+    }
+
+    .open .letter{
+        transform:translateX(-50%) translateY(-40px);
+    }
+
+    .open .envelope{
+        animation:fadeEnvelope 1.5s forwards;
+        animation-delay:0.4s;
+    }
+
+    /* 展开信纸 */
+    .expand .letter{
+        width:700px;
+        height:500px;
+        transform:translateX(-50%) translateY(-120px);
+        overflow-y:auto;
+    }
+
+    .expand .content{
+        font-size:18px;
+    }
+
+    @keyframes fadeEnvelope{
+        0%{
+            opacity:1;
+            transform:scale(1);
+        }
+        100%{
+            opacity:0;
+            transform:scale(0.92);
+            visibility:hidden;
+        }
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:translateY(-20px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+
+    /* 复古光晕 */
+    .glow{
+        position:absolute;
+        width:700px;
+        height:700px;
+        background:radial-gradient(
+            circle,
+            rgba(255,255,255,0.12),
+            transparent 70%
+        );
+        filter:blur(20px);
+        z-index:-1;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="glow"></div>
+
+    <div class="title">
+       拝啓　陳元園へ
+    </div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+
+        <div class="envelope">
+            <div class="flap"></div>
+        </div>
+
+        <div class="letter" id="letter">
+            <div class="content">
+这个开头太酷了！sensei有没有看过《情书》？每次渡边博子给藤井树写信，都是非常温柔的“拝啓藤井樹”，终于也是给我用上了嘻嘻。<br><br>
+
+关于为什么是个电子版嗷，本来是想要手写一封漂亮信的，但是我去kkv、muji都没找到合适的信纸，kkv那个信纸丑得我实在买不下手，遂决定放弃了，咱数字化通信嗷。<br><br>
+
+さて、偶来解说一下我准备的毕业小礼。<br><br>
+
+首先，是这个茶颜的杯子。是的，又是茶颜dbq🙇‍♀️，长沙最有代表性的伴手礼我只能想到它了，你来的时候如果看到街上卖酱板鸭的别买嗷，假特产！之前都是塞吃的给你，这次选了一个实用点的～我觉得茶颜的保温杯都挺好看的，而且都是每年限定的，之后就买不到了，所以拥有一个还是很值得吧！我选的这个叫“猫着过冬天”，很符合东北人过冬的特性了哈哈哈，是盲盒，但是我觉得每个款都还不错，希望sensei喜欢捏☺️不过我刚看了一下，跋涉过来包装有点压坏了，里面应该没事的，don't mind🙂‍↕️以后咱就不能一起过冬天了，冬天看到这个小杯子要想到我喔👉🏻👈🏻（心机）<br><br>
+
+然后，是一支生肖蛇的钢笔！我觉得很漂亮！我们都是蛇女嘛嘿嘿。在我心里蛇是最酷的生肖，代表着理性、神秘、性感与力量，而且它不像龙一样，因为被文化赋予了许多人为的象征意义而获得崇高的地位，蛇的魅力都来自于自身，我很喜欢。女娲也是蛇嘛，所以蛇就应该是女性力量的象征！蛇推本人🤗<br><br>
+
+正式的礼物其实就这俩，这个魔芋干是个意外，我老是一时兴起买东西，sensei应该从我之前塞给你的东西就能看出来哈哈，看到这个感觉可以给你就拿下，又看见那个感觉可以又拿下，所以买的东西都是零零碎碎的。我在外面溜达鸡的时候逛到金粒门，想起网上都说他们家魔芋干好吃，我就拿了一盒给sensei，不好吃别怪我嗷我没吃过，也别怪魔芋干，是金粒门的错（用人家袋子还说人家坏话贱嗖嗖）。它保质期蛮短的请速吃！<br><br>
+
+以上，解说完毕了。非常没有营养的一段废话，还这么郑重其事地，嘻嘻。<br><br>
+
+都说越长大越难交到朋友，而且我又是一个非常不会经营关系的人，所以在20代的年纪还能遇到sensei这么有意思的大美女，我真的特别珍惜！对我来说，在哈尔滨的美好回忆有一大半都来自于sensei，sensei就是这个冰城里最温暖的存在！马上就要毕业了，以后见面的机会就很少很少了，希望sensei以后冬天看到这个保温杯要想到我，用到这支钢笔也要想到我，到夏天的时候要想到我，看到紫色和红色也要想到我，提到水瓶座要想到我，提到狮子座也要想到我（？），喝乐乐茶的时候要想到我，吃刘文祥的时候要想到我，看到丑鱼也要想到我😘（就这样四处做标记✌🏻）<br><br>
+
+特别喜欢sensei🤍为陈元园的美好人生应援✊🏻<br><br>
+
+屁话精致上🍊
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    const wrapper = document.getElementById("envelopeWrapper");
+    const letter = document.getElementById("letter");
+
+    let opened = false;
+    let expanded = false;
+
+    // 点击信封 → 打开
+    wrapper.addEventListener("click", (e) => {
+
+        if(!opened){
+            wrapper.classList.add("open");
+            opened = true;
+        }
+
+    });
+
+    // 点击信纸 → 展开
+    letter.addEventListener("click", (e) => {
+
+        e.stopPropagation();
+
+        if(opened && !expanded){
+            wrapper.classList.add("expand");
+            expanded = true;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
